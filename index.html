@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>Casa Animal — Clínica Veterinária</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Casa Animal">
+      <span class="brand-mark"><span></span><span></span></span>
+      <span>Casa<br>Animal</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <button class="nav-item active" type="button" data-view="cadastros">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>
+        <span>Cadastros</span>
+      </button>
+      <button class="nav-item" type="button" data-view="procedimentos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+        <span>Procedimentos</span>
+      </button>
+      <button class="nav-item" type="button" data-view="registros">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg>
+        <span>Registros</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Sistema operacional
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Clínica veterinária</p>
+        <h1 id="pageTitle">Painel de atendimento</h1>
+      </div>
+      <div class="topbar-meta">
+        <p id="currentDate">14 de dezembro</p>
+        <div class="avatar">CA</div>
+      </div>
+    </header>
+
+    <section id="cadastrosView" class="view active">
+      <div class="intro-grid">
+        <article class="hero-card">
+          <div class="hero-copy">
+            <p class="card-kicker">Nova movimentação</p>
+            <h2>O cuidado começa pelo <em>registro.</em></h2>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="tutorCount">0</strong><span>Tutores</span></div>
+            <div><strong id="petCount">0</strong><span>Pets</span></div>
+          </div>
+        </article>
+
+        <form id="tutorForm" class="panel tutor-panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-kicker">01 / Tutor</p>
+              <h3>Cadastrar tutor</h3>
+            </div>
+            <span class="panel-index">A</span>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>Nome completo</span>
+              <input id="tutorName" name="name" type="text" placeholder="Ex: Marina Souza" required>
+            </label>
+            <label>
+              <span>CPF</span>
+              <input id="tutorCpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+            </label>
+            <label class="full">
+              <span>Telefone</span>
+              <input id="tutorPhone" name="phone" type="tel" maxlength="15" placeholder="(11) 00000-0000" required>
+            </label>
+          </div>
+          <button class="submit-btn dark" type="submit"><span>Cadastrar tutor</span><b>→</b></button>
+        </form>
+      </div>
+
+      <div class="lower-grid">
+        <form id="petForm" class="panel pet-panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-kicker">02 / Paciente</p>
+              <h3>Cadastrar pet</h3>
+            </div>
+            <span class="panel-index">B</span>
+          </div>
+          <div class="field-grid">
+            <label class="full">
+              <span>Tutor responsável</span>
+              <select id="petTutor" name="tutor" required>
+                <option value="">Selecione um tutor</option>
+              </select>
+            </label>
+            <label>
+              <span>Nome do pet</span>
+              <input id="petName" name="petName" type="text" placeholder="Ex: Luna" required>
+            </label>
+            <label>
+              <span>Espécie</span>
+              <select id="petSpecies" name="species" required>
+                <option value="">Selecione</option>
+                <option>Cão</option>
+                <option>Gato</option>
+                <option>Ave</option>
+                <option>Roedor</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label class="full">
+              <span>Raça</span>
+              <input id="petBreed" name="breed" type="text" placeholder="Ex: SRD, Siamês, Labrador" required>
+            </label>
+          </div>
+          <button class="submit-btn coral" type="submit"><span>Cadastrar pet</span><b>→</b></button>
+        </form>
+
+        <article class="recent-card">
+          <div class="panel-head">
+            <div>
+              <p class="card-kicker">Último cadastro</p>
+              <h3 id="recentTitle">Nenhum registro</h3>
+            </div>
+          </div>
+          <div id="recentContent" class="recent-content">
+            <span class="empty-ring"></span>
+            <p>Cadastre um tutor ou pet para iniciar o prontuário.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="procedimentosView" class="view">
+      <div class="procedure-layout">
+        <form id="procedureForm" class="panel procedure-form">
+          <div class="panel-head">
+            <div>
+              <p class="card-kicker">Atendimento clínico</p>
+              <h3>Registrar procedimento</h3>
+            </div>
+            <span class="panel-index">C</span>
+          </div>
+          <div class="field-grid">
+            <label class="full">
+              <span>Pet</span>
+              <select id="procedurePet" name="pet" required>
+                <option value="">Selecione um pet</option>
+              </select>
+            </label>
+            <label>
+              <span>Data</span>
+              <input id="procedureDate" name="date" type="date" required>
+            </label>
+            <label>
+              <span>Valor</span>
+              <div class="currency-field"><b>R$</b><input id="procedureValue" name="value" type="text" inputmode="decimal" placeholder="0,00" required></div>
+            </label>
+            <label class="full">
+              <span>Descrição do procedimento</span>
+              <textarea id="procedureDescription" name="description" rows="5" placeholder="Ex: Vacina antirrábica, consulta de retorno..." required></textarea>
+            </label>
+          </div>
+          <button class="submit-btn coral" type="submit"><span>Registrar procedimento</span><b>→</b></button>
+        </form>
+
+        <aside class="procedure-summary">
+          <p class="card-kicker">Resumo do dia</p>
+          <strong id="procedureTotal">R$ 0,00</strong>
+          <span id="procedureCount">0 procedimentos registrados</span>
+          <div class="summary-line"><i></i></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="registrosView" class="view">
+      <div class="records-header">
+        <div>
+          <p class="card-kicker">Prontuários completos</p>
+          <h2>Todos os registros</h2>
+        </div>
+        <button id="clearData" class="clear-btn" type="button">Limpar dados</button>
+      </div>
+
+      <div class="records-grid">
+        <article class="records-column">
+          <div class="column-head"><h3>Tutores</h3><span id="tutorBadge">0</span></div>
+          <div id="tutorRecords" class="record-list"></div>
+        </article>
+        <article class="records-column">
+          <div class="column-head"><h3>Pets</h3><span id="petBadge">0</span></div>
+          <div id="petRecords" class="record-list"></div>
+        </article>
+        <article class="records-column wide">
+          <div class="column-head"><h3>Procedimentos</h3><span id="procedureBadge">0</span></div>
+          <div id="procedureRecords" class="record-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span></span><p>Cadastro realizado</p></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
